@@ -81,8 +81,13 @@ io.on("connection",(socket)=>{
 app.use(express.json());
 app.use(cookieParser());
 app.use('/auth',registerRoutes);
-app.use('/login',LoginRoute)
-server.listen(process.env.PORT || 5000,'0.0.0.0');
+app.use('/login',LoginRoute);
+
+if (process.env.NODE_ENV !== 'test') {
+    server.listen(process.env.PORT || 5000,'0.0.0.0');
+}
+
+module.exports = app;
 
 
 
