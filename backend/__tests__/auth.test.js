@@ -1,7 +1,5 @@
 const request = require('supertest');
 const app = require('../index');
-
-// Mock the pg module so tests don't require a live PostgreSQL database
 jest.mock('../pg', () => ({
     query: jest.fn((sql, params, callback) => {
         if (sql.includes('SELECT * FROM users')) {
